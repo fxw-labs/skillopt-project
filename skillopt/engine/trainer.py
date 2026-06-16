@@ -43,6 +43,7 @@ class ReflACTTrainer:
         self.history: list[dict] = []
         self.runtime_state: dict[str, Any] = {}
         self.meta_skill_memory: str = ""
+        self.dry_run: bool = config.get("dry_run", False)
 
     def train(self) -> Path:
         """Run the full training loop. Returns path to best_skill.md."""
@@ -80,6 +81,9 @@ class ReflACTTrainer:
 
     def _run_step(self, epoch: int, step: int, batch: list, lr: int) -> dict:
         """Run one optimization step: rollout → reflect → aggregate → select → update → gate."""
+        if self.dry_run:
+            return self._run_step_dry(epoch, step, batch, lr)
+
         # 1. Rollout
         trajectories = self._rollout(batch)
 
@@ -130,6 +134,46 @@ class ReflACTTrainer:
             "score": gate_result.get("score", 0),
         }
 
+    def _run_step_dry(self, epoch: int, step: int, batch: list, lr: int) -> dict:
+        """Dry-run step: simulate the full pipeline with mock data."""
+        current = read_skill(self.skill_path)
+
+        # Simulate: generate a mock patch
+        mock_patch = {
+            "section": "Learned Rules",
+            "operation": "add",
+            "content": f"- Rule from epoch {epoch} step {step}: answer precisely based on context.",
+            "reason": f"Mock improvement for batch {step}",
+        }
+
+        # Apply the mock patch
+        candidate = apply_edit(current, [mock_patch], mode="patch")
+
+        # Write candidate skill
+        candidate_path = self.out_root / "skills" / f"skill_{epoch:04d}_{step:04d}.md"
+        candidate_path.parent.mkdir(parents=True, exist_ok=True)
+        write_skill(candidate_path, candidate)
+
+        # Simulate gate: always accept
+        decision = "accept_new_best" if step == 0 else "accept"
+        self.skill_path = candidate_path
+        if decision == "accept_new_best":
+            best_path = self.out_root / "best_skill.md"
+            write_skill(best_path, candidate)
+            self.best_skill_path = best_path
+
+        print(f"  [dry-run] epoch={epoch} step={step} batch={len(batch)} lr={lr} "
+              f"patches=1 selected=1 gate={decision}")
+
+        return {
+            "epoch": epoch,
+            "step": step,
+            "patches": 1,
+            "selected": 1,
+            "gate": decision,
+            "score": 1.0,
+        }
+
     def _rollout(self, batch: list) -> list[dict]:
         """Rollout the target model on a batch of tasks."""
         from skillopt.envs import get_adapter
@@ -155,11 +199,14 @@ class ReflACTTrainer:
         """Run epoch-boundary slow update (momentum)."""
         if not self.optimizer_cfg.get("use_slow_update", True):
             return
-        guidance = run_slow_update(
-            epoch=epoch,
-            skill_path=self.skill_path,
-            config=self.config,
-        )
+        if self.dry_run:
+            guidance = f"Dry-run slow update for epoch {epoch}"
+        else:
+            guidance = run_slow_update(
+                epoch=epoch,
+                skill_path=self.skill_path,
+                config=self.config,
+            )
         if guidance:
             content = read_skill(self.skill_path)
             content = _inject_guidance(content, guidance)
@@ -169,15 +216,21 @@ class ReflACTTrainer:
         """Run epoch-boundary meta-skill (optimizer memory)."""
         if not self.optimizer_cfg.get("use_meta_skill", True):
             return
-        self.meta_skill_memory = run_meta_skill(
-            epoch=epoch,
-            history=self.history,
-            config=self.config,
-        )
+        if self.dry_run:
+            self.meta_skill_memory = f"Dry-run meta-skill memory from epoch {epoch}"
+        else:
+            self.meta_skill_memory = run_meta_skill(
+                epoch=epoch,
+                history=self.history,
+                config=self.config,
+            )
 
     def _run_final_eval(self) -> None:
         """Run final test evaluation if configured."""
         if not self.eval_cfg.get("eval_test", True):
+            return
+        if self.dry_run:
+            print("[dry-run] Skipping final evaluation")
             return
         best = self.best_skill_path or self.skill_path
         if best:

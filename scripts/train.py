@@ -24,6 +24,7 @@ def main() -> None:
     parser.add_argument("--out_root", help="Output directory")
     parser.add_argument("--azure_openai_endpoint", help="Azure OpenAI endpoint")
     parser.add_argument("--lr_scheduler", help="LR scheduler type")
+    parser.add_argument("--dry-run", action="store_true", help="Simulate full pipeline without API calls")
     parser.add_argument("--cfg-options", nargs="*", help="Config overrides (key=value)")
     args = parser.parse_args()
 
@@ -52,6 +53,8 @@ def main() -> None:
         config["model.azure_openai_endpoint"] = args.azure_openai_endpoint
     if args.lr_scheduler:
         config["optimizer.lr_scheduler"] = args.lr_scheduler
+    if args.dry_run:
+        config["dry_run"] = True
 
     trainer = ReflACTTrainer(config)
     best_path = trainer.train()

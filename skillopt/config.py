@@ -48,16 +48,11 @@ def flatten_config(data: dict, prefix: str = "") -> dict:
     flat = {}
     for key, value in data.items():
         full_key = f"{prefix}.{key}" if prefix else key
-        if isinstance(value, dict) and not _is_leaf_dict(value):
+        if isinstance(value, dict) and value:
             flat.update(flatten_config(value, full_key))
         else:
             flat[full_key] = value
     return flat
-
-
-def _is_leaf_dict(d: dict) -> bool:
-    """Check if a dict is a leaf (contains non-dict values or is empty)."""
-    return not d or not any(isinstance(v, dict) for v in d.values())
 
 
 def apply_overrides(config: dict, overrides: dict[str, Any]) -> dict:

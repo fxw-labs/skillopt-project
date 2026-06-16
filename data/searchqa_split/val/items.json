@@ -1,0 +1,7 @@
+[
+  {"id": "v1", "question": "What is the capital of Japan?", "context": "[DOC] Tokyo is the capital and largest city of Japan.", "answers": ["Tokyo"]},
+  {"id": "v2", "question": "Who wrote Romeo and Juliet?", "context": "[DOC] William Shakespeare wrote Romeo and Juliet around 1594.", "answers": ["William Shakespeare"]},
+  {"id": "v3", "question": "What is the freezing point of water?", "context": "[DOC] Water freezes at 0 degrees Celsius.", "answers": ["0 degrees Celsius", "0°C"]},
+  {"id": "v4", "question": "What element has atomic number 1?", "context": "[DOC] Hydrogen has atomic number 1 and is the lightest element.", "answers": ["Hydrogen"]},
+  {"id": "v5", "question": "What is the largest planet?", "context": "[DOC] Jupiter is the largest planet in our solar system.", "answers": ["Jupiter"]}
+]

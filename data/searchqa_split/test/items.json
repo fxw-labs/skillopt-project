@@ -1,0 +1,7 @@
+[
+  {"id": "t1", "question": "What is the capital of Germany?", "context": "[DOC] Berlin is the capital and largest city of Germany.", "answers": ["Berlin"]},
+  {"id": "t2", "question": "Who painted the Starry Night?", "context": "[DOC] Vincent van Gogh painted The Starry Night in 1889.", "answers": ["Vincent van Gogh"]},
+  {"id": "t3", "question": "What is the speed of sound?", "context": "[DOC] The speed of sound in air is approximately 343 meters per second.", "answers": ["343 m/s", "343"]},
+  {"id": "t4", "question": "What is the chemical symbol for iron?", "context": "[DOC] The chemical symbol for iron is Fe.", "answers": ["Fe"]},
+  {"id": "t5", "question": "Who developed the theory of evolution?", "context": "[DOC] Charles Darwin developed the theory of evolution by natural selection.", "answers": ["Charles Darwin"]}
+]

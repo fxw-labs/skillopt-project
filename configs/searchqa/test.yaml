@@ -1,0 +1,32 @@
+# SearchQA test configuration — minimal for end-to-end verification
+_base_: ../_base_/default.yaml
+
+train:
+  num_epochs: 2
+  batch_size: 4
+  train_size: 0
+
+gradient:
+  minibatch_size: 2
+  merge_batch_size: 2
+  analyst_workers: 1
+  max_analyst_rounds: 1
+
+optimizer:
+  learning_rate: 2
+  min_learning_rate: 1
+  lr_scheduler: constant
+  use_slow_update: true
+  slow_update_samples: 5
+  use_meta_skill: true
+
+evaluation:
+  gate_metric: hard
+  sel_env_num: 5
+  test_env_num: 5
+  eval_test: true
+
+env:
+  name: searchqa
+  split_dir: data/searchqa_split
+  out_root: outputs/test_run

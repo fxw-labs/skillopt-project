@@ -1,0 +1,22 @@
+[
+  {"id": "q1", "question": "Who wrote Hamlet?", "context": "[DOC] William Shakespeare wrote Hamlet in 1600.", "answers": ["William Shakespeare"]},
+  {"id": "q2", "question": "What is the capital of France?", "context": "[DOC] Paris is the capital and most populous city of France.", "answers": ["Paris"]},
+  {"id": "q3", "question": "When was Python created?", "context": "[DOC] Python was created by Guido van Rossum and first released in 1991.", "answers": ["1991"]},
+  {"id": "q4", "question": "What is the speed of light?", "context": "[DOC] The speed of light in vacuum is approximately 299792458 meters per second.", "answers": ["299792458 m/s", "299792458"]},
+  {"id": "q5", "question": "Who painted the Mona Lisa?", "context": "[DOC] Leonardo da Vinci painted the Mona Lisa in the early 16th century.", "answers": ["Leonardo da Vinci"]},
+  {"id": "q6", "question": "What language is used for Android development?", "context": "[DOC] Kotlin and Java are the primary languages for Android development.", "answers": ["Kotlin", "Java"]},
+  {"id": "q7", "question": "What planet is closest to the Sun?", "context": "[DOC] Mercury is the closest planet to the Sun in our solar system.", "answers": ["Mercury"]},
+  {"id": "q8", "question": "What is the largest ocean?", "context": "[DOC] The Pacific Ocean is the largest and deepest ocean on Earth.", "answers": ["Pacific Ocean"]},
+  {"id": "q9", "question": "Who developed the theory of relativity?", "context": "[DOC] Albert Einstein developed the theory of relativity in the early 20th century.", "answers": ["Albert Einstein"]},
+  {"id": "q10", "question": "What is the chemical symbol for gold?", "context": "[DOC] The chemical symbol for gold is Au, from the Latin word aurum.", "answers": ["Au"]},
+  {"id": "q11", "question": "What year did World War II end?", "context": "[DOC] World War II ended in 1945 with the surrender of Germany and Japan.", "answers": ["1945"]},
+  {"id": "q12", "question": "What is the tallest mountain?", "context": "[DOC] Mount Everest is the tallest mountain above sea level at 8849 meters.", "answers": ["Mount Everest"]},
+  {"id": "q13", "question": "Who invented the telephone?", "context": "[DOC] Alexander Graham Bell is credited with inventing the telephone in 1876.", "answers": ["Alexander Graham Bell"]},
+  {"id": "q14", "question": "What is the boiling point of water?", "context": "[DOC] Water boils at 100 degrees Celsius at standard atmospheric pressure.", "answers": ["100 degrees Celsius", "100°C"]},
+  {"id": "q15", "question": "What is the currency of Japan?", "context": "[DOC] The Japanese yen (JPY) is the official currency of Japan.", "answers": ["yen", "Japanese yen"]},
+  {"id": "q16", "question": "Who wrote 1984?", "context": "[DOC] George Orwell wrote the dystopian novel 1984, published in 1949.", "answers": ["George Orwell"]},
+  {"id": "q17", "question": "What is the hardest natural substance?", "context": "[DOC] Diamond is the hardest known natural substance on Earth.", "answers": ["Diamond"]},
+  {"id": "q18", "question": "What country has the most people?", "context": "[DOC] India surpassed China as the most populous country in 2023.", "answers": ["India"]},
+  {"id": "q19", "question": "What gas do plants absorb?", "context": "[DOC] Plants absorb carbon dioxide (CO2) during photosynthesis.", "answers": ["carbon dioxide", "CO2"]},
+  {"id": "q20", "question": "What is the smallest prime number?", "context": "[DOC] The smallest prime number is 2, which is also the only even prime.", "answers": ["2"]}
+]

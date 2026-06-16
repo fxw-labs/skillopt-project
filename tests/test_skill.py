@@ -6,11 +6,13 @@ from skillopt.optimizer.skill import (
     read_skill,
     write_skill,
     apply_edit,
+    SLOW_UPDATE_START,
+    SLOW_UPDATE_END,
+)
+from skillopt.optimizer.slow_update import (
     inject_empty_slow_update_field,
     extract_slow_update_field,
     replace_slow_update_field,
-    SLOW_UPDATE_START,
-    SLOW_UPDATE_END,
 )
 
 
