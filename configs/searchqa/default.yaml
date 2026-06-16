@@ -1,0 +1,14 @@
+# SearchQA benchmark configuration
+_base_: ../_base_/default.yaml
+
+train:
+  train_size: 400
+  batch_size: 40
+
+optimizer:
+  learning_rate: 4
+  lr_scheduler: cosine
+
+env:
+  name: searchqa
+  split_dir: data/searchqa_split

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "skillopt"
+version = "0.1.0"
+description = "Train agent skills like neural networks — with epochs, batch size, learning rates, and validation gates — without touching model weights."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+    "openai>=1.0",
+    "httpx>=0.25",
+    "tqdm>=4.65",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.25"]
+qwen = ["vllm>=0.4"]
+alfworld = ["alfworld>=0.3"]
+webui = ["gradio>=4.0"]
+dev = ["pytest>=7.0", "ruff>=0.1"]
+
+[project.scripts]
+skillopt-train = "skillopt.cli:train_main"
+skillopt-eval = "skillopt.cli:eval_main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

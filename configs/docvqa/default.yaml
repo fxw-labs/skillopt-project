@@ -1,0 +1,13 @@
+# DocVQA benchmark configuration
+_base_: ../_base_/default.yaml
+
+train:
+  train_size: 300
+  batch_size: 30
+
+optimizer:
+  learning_rate: 4
+
+env:
+  name: docvqa
+  split_dir: data/docvqa_split
